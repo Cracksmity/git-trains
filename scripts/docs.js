@@ -67,7 +67,8 @@ const scenes = [
   ['example-winter', sampleStats({ total: 1400, yesterday: 6 }), { train: 'auto', theme: 'auto', date: '2026-01-20' }],
   ['example-spring', sampleStats({ total: 1400, yesterday: 6 }), { train: 'auto', theme: 'auto', date: '2026-04-10' }],
   ['example-muertos', sampleStats({ total: 1400, yesterday: 6 }), { train: 'auto', theme: 'auto', date: '2026-11-01' }],
-  ['example-christmas', sampleStats({ total: 1400, yesterday: 6 }), { train: 'auto', theme: 'auto', date: '2026-12-20' }],
+  ['example-christmas', sampleStats({ total: 1400, streak: 30, yesterday: 6 }), { train: 'polar-express', skyline: parseSkyline('north-pole'), theme: 'auto', date: '2026-12-20' }],
+  ['example-polar-express', sampleStats({ total: 1400, streak: 30, yesterday: 6 }), { train: 'polar-express', skyline: parseSkyline('north-pole'), mode: 'multi', theme: 'auto', date: '2026-12-20' }],
 ];
 
 for (const [name, stats, opts] of scenes) {

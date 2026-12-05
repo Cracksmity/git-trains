@@ -94,16 +94,22 @@ function parseBuilding(b, i, errors) {
 }
 
 // Earlier preset ids that are still accepted (the original Spanish ones).
-export const SKYLINE_ALIASES = { ciudad: 'city', 'nueva-york': 'new-york' };
+export const SKYLINE_ALIASES = { ciudad: 'city', 'nueva-york': 'new-york', 'polo-norte': 'north-pole' };
 
 /** Accepts a preset id or a custom skyline. The procedural city returns null.
  * @returns {{ name: string, fill: boolean, buildings: ReturnType<typeof parseBuilding>[], region?: ReturnType<typeof parseRegion>, preset?: string, variant?: string } | null}
  */
 export function parseSkyline(raw) {
-  // Hand-painted panorama with three distinct landscapes, selected only by its preset id.
+  // Hand-painted panoramas with distinct track landscapes, selected by preset id.
   if (raw === 'jalisco' || raw === 'jalisco-sayula') {
     return {
       name: 'Jalisco', preset: 'jalisco', ...(raw === 'jalisco-sayula' ? { variant: 'sayula' } : {}),
+      fill: false, buildings: [], region: undefined,
+    };
+  }
+  if (raw === 'north-pole' || raw === 'polo-norte') {
+    return {
+      name: 'North Pole', preset: 'north-pole',
       fill: false, buildings: [], region: undefined,
     };
   }

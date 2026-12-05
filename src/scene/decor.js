@@ -176,6 +176,7 @@ function muertos(art) {
 }
 
 function christmas(art) {
+  if (!art.skipSnow) winter(art);
   const bulbs = [grid(art), grid(art)];
   const colors = ['@dRed', '@dAmber', '@dGreen', '@dBlue'];
   let n = 0;

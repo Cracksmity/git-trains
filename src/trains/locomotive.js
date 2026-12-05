@@ -80,8 +80,8 @@ export function drawLoco(ctx, ox) {
     for (let x = 0; x < loco.w; x++) {
       const sym = at(x, y);
       if (sym === '.') continue;
-      // The built-in diesels have painted edges, including single-pixel handrails.
-      const edge = !loco.diesel && (!filled(x - 1, y) || !filled(x + 1, y) || !filled(x, y - 1) || !filled(x, y + 1));
+      // Built-in diesels and hand-painted steam engines draw their own silhouette edges.
+      const edge = !loco.diesel && !loco.painted && (!filled(x - 1, y) || !filled(x + 1, y) || !filled(x, y - 1) || !filled(x, y + 1));
       L.body.set(ox + x, y0 + y, edge ? P.outline : partColor(model, loco, sym, y - LOCO_UP, stripe));
     }
   }
@@ -102,8 +102,9 @@ export function drawLoco(ctx, ox) {
   const bottom = TOP + 24;
   const r = (wheels.d - 1) / 2;
   const rs = (LOCO_SMALL - 1) / 2;
+  const driveColors = wheels.rim ? { ...colors, rim: wheels.rim } : colors;
   for (const x of wheels.small) drawWheel(ctx, ox + x, bottom - rs, rs, colors);
-  for (const x of wheels.drive) drawWheel(ctx, ox + x, bottom - r, r, colors);
+  for (const x of wheels.drive) drawWheel(ctx, ox + x, bottom - r, r, driveColors);
 
   // The connecting rod goes on the wa/wb layers: down and forward in one frame, up and back
   // in the other, like the crankpin turning with the wheel.

@@ -8,6 +8,7 @@ import { LED_ON, NOSE_DARK, partColor, rowColor, underColors } from './palette.j
 import { BOGIE_HALF, BOGIE_IN, drawBogie } from './running-gear.js';
 import { drawLoco } from './locomotive.js';
 import { drawJaliscoCar } from './jalisco-cars.js';
+import { drawPolarCar } from './polar-express-cars.js';
 
 // The tail nose is the same mirrored template; its lights are red.
 const TAIL_LIGHT = { l: 'r', y: 'r', q: 'r' };
@@ -129,6 +130,7 @@ export function buildTrain(model, opts = {}) {
 }
 
 function drawCar(ctx, car) {
+  if (ctx.model.coach === 'polar' && !car.special) return drawPolarCar(ctx, car);
   if (ctx.model.coach && !car.special) return drawJaliscoCar(ctx, car);
   const { layers: L, model, stripe } = ctx;
   const P = model.pal;

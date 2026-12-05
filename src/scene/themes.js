@@ -1,7 +1,10 @@
 import { jaliscoPalette } from '../landscape/jalisco-palette.js';
+import { northPolePalette } from '../landscape/north-pole-palette.js';
 
 export function scenePalette(theme, skyline) {
-  return skyline?.preset === 'jalisco' ? { ...THEMES[theme], ...jaliscoPalette(theme, skyline.variant) } : THEMES[theme];
+  if (skyline?.preset === 'jalisco') return { ...THEMES[theme], ...jaliscoPalette(theme, skyline.variant) };
+  if (skyline?.preset === 'north-pole') return { ...THEMES[theme], ...northPolePalette(theme) };
+  return THEMES[theme];
 }
 
 

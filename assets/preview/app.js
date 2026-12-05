@@ -28,11 +28,13 @@ const SIGN = { en: 'STREAK', es: 'RACHA' };
 $('train').innerHTML = '<option value="auto">Auto (evolves with the cars)</option>' +
   MODEL_ORDER.map((id) => `<option value="${id}">${MODELS[id].name}</option>`).join('') +
   '<option value="jalisco">Jalisco · TEG-90, Los Altos freight, José Cuervo Express</option>' +
+  '<option value="polar-express">Polar Express · 2-8-4 steam locomotive &amp; Pullman coaches</option>' +
   '<option value="custom">Your train (JSON, below)</option>';
 $('skyline').innerHTML = '<option value="city">City (procedural, unique per user)</option>' +
   Object.entries(SKYLINES).map(([id, s]) => `<option value="${id}">${s.name}</option>`).join('') +
   '<option value="jalisco">Jalisco · Guadalajara, Los Altos, Tequila</option>' +
   '<option value="jalisco-sayula">Jalisco · Guadalajara, Sayula, Tequila</option>' +
+  '<option value="north-pole">North Pole · Plaza, Glacier Gulch, Snowy Town</option>' +
   '<option value="custom">Your skyline (JSON, below)</option>';
 const langNames = Object.keys(LANGUAGE_COLORS);
 $('lang').innerHTML = langNames.map((n) => `<option>${n}</option>`).join('');

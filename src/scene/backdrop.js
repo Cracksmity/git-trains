@@ -11,6 +11,8 @@ import { bush, paintBandFront } from './terrain.js';
 import { paintGuadalajara } from '../landscape/jalisco-city.js';
 import { paintLosAltos, paintTequila } from '../landscape/jalisco-country.js';
 import { paintSayula } from '../landscape/jalisco-sayula.js';
+import { paintNorthPolePlaza } from '../landscape/north-pole-plaza.js';
+import { paintGlacierViaduct, paintSnowyTown } from '../landscape/north-pole-journey.js';
 
 // Signal: red if there was no activity yesterday, amber if low, green if normal or high.
 function signal(g, x, gy, state) {
@@ -69,7 +71,10 @@ export function paintBackdrop(W, H, tracks, user, skyline = null, seed = user) {
   // (low buildings with windows) is used as filler: in front of distant buildings,
   // behind nearby ones and without touching their columns.
   const jalisco = skyline?.preset === 'jalisco';
+  const northPole = skyline?.preset === 'north-pole';
+  const painted = jalisco || northPole;
   if (jalisco) paintGuadalajara(g, GY0);
+  else if (northPole) paintNorthPolePlaza(g, GY0);
   else if (!skyline) randomCity(g, g, W, rand);
   else {
     const scratch = new Grid(W, H);
@@ -89,8 +94,8 @@ export function paintBackdrop(W, H, tracks, user, skyline = null, seed = user) {
   }
 
   // Slope with bushes in front of the city.
-  if (!jalisco) g.rect(0, GY0 - 3, W, 3, '@hill');
-  for (let x = 2; !jalisco && x < W; x += 5 + Math.floor(rand() * 9)) {
+  if (!painted) g.rect(0, GY0 - 3, W, 3, '@hill');
+  for (let x = 2; !painted && x < W; x += 5 + Math.floor(rand() * 9)) {
     const w = 4 + Math.floor(rand() * 5);
     const h = 3 + Math.floor(rand() * 3);
     const color = rand() < 0.5 ? '@tree' : '@tree2';
@@ -106,6 +111,8 @@ export function paintBackdrop(W, H, tracks, user, skyline = null, seed = user) {
     if (jalisco && k === 1 && skyline.variant === 'sayula') paintSayula(g, gy, PITCH - BALLAST);
     else if (jalisco && k === 1) paintLosAltos(g, gy, PITCH - BALLAST);
     else if (jalisco && k === 2) paintTequila(g, gy, PITCH - BALLAST);
+    else if (northPole && k === 1) paintGlacierViaduct(g, gy, PITCH - BALLAST);
+    else if (northPole && k === 2) paintSnowyTown(g, gy, PITCH - BALLAST);
     else if (k > 0) paintBandFront(g, W, gy - 1, k, rand, region, pick);
 
     // Ballast specks (ballast and sleepers are in railsLayer).
