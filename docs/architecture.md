@@ -42,4 +42,4 @@ Run `npm ci` then `npm run check`. There is no compile target: production target
 
 ## Dependency maintenance
 
-Development tools are exact versions. The `minimatch` override selects the patched 11.0.1 release used by the supported ESLint toolchain; retain it until upstream ranges include a patched release. Run `npm audit` after changing the toolchain and validate with `npm ci` and `npm run check`.
+Development tools are exact versions with no transitive overrides unless an upstream range leaves a vulnerability unpatched. Run `npm audit` after changing the toolchain and validate with `npm ci` and `npm run check`.
