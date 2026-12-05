@@ -26,8 +26,20 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Pick seasonal preset for the author's train
+        id: seasonal
+        run: |
+          if [ "$(date -u +%m)" = "12" ]; then
+            echo "train=polar-express" >> "$GITHUB_OUTPUT"
+            echo "skyline=north-pole" >> "$GITHUB_OUTPUT"
+          else
+            echo "train=auto" >> "$GITHUB_OUTPUT"
+            echo "skyline=city" >> "$GITHUB_OUTPUT"
+          fi
       - uses: ./
         with:
+          train: ${{ steps.seasonal.outputs.train }}
+          skyline: ${{ steps.seasonal.outputs.skyline }}
           output-dir: out
           cards: both
           calendar: true

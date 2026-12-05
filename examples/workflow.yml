@@ -19,8 +19,8 @@ jobs:
 
       - uses: Cracksmity/git-trains@3b431f93872507bc915be9f20e8b84ed104fdbe8 # v1.1.2
         with:
-          train: auto # or: tram, metro-orange, metro-gray, metro-yellow, metro-white, bullet, or your JSON: .github/train.json
-          # skyline: new-york # or osaka, or your skyline in JSON: .github/skyline.json (see docs/ai/skyline.md)
+          train: auto # or: tram, metro-orange, metro-gray, metro-yellow, metro-white, bullet, jalisco, polar-express, or your JSON: .github/train.json
+          # skyline: new-york # or osaka, jalisco, jalisco-sayula, north-pole, or your skyline in JSON: .github/skyline.json (see docs/ai/skyline.md)
           mode: single # or: multi (3 tracks, one train per language)
           # language: es # the LED sign reads RACHA instead of STREAK
           # exclude-languages: HTML, Jupyter Notebook

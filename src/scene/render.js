@@ -100,9 +100,10 @@ export function renderScene(spec) {
   // Season or holiday of spec.date (see seasons.js); no date or a plain day adds nothing.
   // Where the weather replaces the seasons (see weather.js), only holidays remain.
   const seasonal = spec.date ? decorationFor(spec.date, spec.hemisphere) : null;
-  const overruled = spec.weather && SEASON_DECORATIONS.includes(seasonal) && WEATHER_OVER_SEASONS.includes(spec.skyline?.preset);
+  const weatherOverSeasons = Boolean(spec.weather && WEATHER_OVER_SEASONS.includes(spec.skyline?.preset));
+  const overruled = weatherOverSeasons && SEASON_DECORATIONS.includes(seasonal);
   const kind = overruled ? null : seasonal;
-  const decor = kind && decorLayers(kind, { W, H, tracks, user, backdrop }, used);
+  const decor = kind && decorLayers(kind, { W, H, tracks, user, backdrop, skipSnow: weatherOverSeasons }, used);
   const weather = spec.weather ? weatherLayers(spec.weather, { W, H, tracks, backdrop, skyline: spec.skyline, sky: spec.sky }, used) : null;
   svg +=
     skyLayer(W, used) +

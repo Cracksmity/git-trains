@@ -21,6 +21,7 @@ const { values, positionals } = parseArgs({
     'no-trains': { type: 'boolean', default: false },
     train: { type: 'string', default: 'jalisco' },
     skyline: { type: 'string', default: 'jalisco' },
+    mode: { type: 'string', default: 'multi' },
     language: { type: 'string', default: 'es' },
     weather: { type: 'string', default: 'off' },
     out: { type: 'string', default: 'sample/zoom' },
@@ -34,7 +35,7 @@ const spec = buildSpec(sampleStats(), {
   weather: weather.mode === 'fixed' ? weather.states : null,
   train: values.train,
   skyline: parseSkyline(values.skyline),
-  mode: 'multi',
+  mode: values.mode,
   language: values.language,
 });
 const files = zoomScene(spec, {

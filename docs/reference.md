@@ -6,8 +6,8 @@
 
 | Input | Default | What it does |
 | --- | --- | --- |
-| `train` | `auto` | `auto` evolves with your cars. Choose a [model](#models), the `jalisco` fleet, or a [custom train](customization.md#make-your-own-train-by-hand-or-with-ai) JSON path. |
-| `skyline` | `city` | `city` (procedural, unique to you), `new-york`, `osaka`, `jalisco`, `jalisco-sayula` or the path to [your own skyline](customization.md#city-skylines) in JSON |
+| `train` | `auto` | `auto` evolves with your cars. Choose a [model](#models), the `jalisco` fleet, `polar-express`, or a [custom train](customization.md#make-your-own-train-by-hand-or-with-ai) JSON path. |
+| `skyline` | `city` | `city` (procedural, unique to you), `new-york`, `osaka`, `jalisco`, `jalisco-sayula`, `north-pole` or the path to [your own skyline](customization.md#city-skylines) in JSON |
 | `mode` | `single` | `single`: one train in your top language · `multi`: 3 tracks, one train per language, running opposite ways |
 | `calendar` | `false` | `true` also writes the animated contribution calendar (see above) |
 | `year-in-review` | `false` | `true` also writes `year-in-review.svg`: a poster of one calendar year, drawn as a train journey (see [Year in review](usage.md#year-in-review)) |
@@ -53,6 +53,15 @@ With `train: auto` the model moves up as you gain cars: tram → orange metro �
 The six evolving models have cabs at both ends. Trains with a pantograph run under overhead wires.
 
 ![Three tracks](example-multi.svg)
+
+### Polar Express
+
+Set `train: polar-express` and `skyline: north-pole` (Spanish aliases `expreso-polar` and `polo-norte` work too). A Berkshire 2-8-4 steam locomotive with its coal tender pulls steel-blue and burgundy Pullman coaches ending in a curved observation tail car; the streak hangs on a plaque beneath your name sign.
+
+- In `mode: single`, the train runs across **North Pole Square**: Victorian red-brick workshops, the clock tower at 11:55, a curved illuminated arcade, the giant Christmas tree and gathered elves beneath the moon and night-only Aurora Borealis.
+- In `mode: multi`, two extra tracks complete the journey: **Glacier Gulch** with its spiral snowy peak and illuminated frozen-sea viaduct on the second track, and a **Snowy Town** on the third.
+
+![The Polar Express crossing North Pole Square, Glacier Gulch and a Snowy Town](example-polar-express.svg)
 
 ### Jalisco
 

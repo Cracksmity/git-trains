@@ -95,13 +95,13 @@ La escena sigue el calendario, así que tu perfil se siente vivo todo el año. E
 | Otoño (sep – nov) | hojas naranjas |
 | 1 – 30 oct · Hacktoberfest | una calabaza pequeña junto al semáforo |
 | 31 oct – 2 nov · Día de Muertos | papel picado color cempasúchil colgado a lo largo de la vía |
-| 15 dic – 6 ene · Navidad | luces parpadeantes en el cable |
+| 15 dic – 6 ene · Navidad | nieve cayendo, techos nevados y luces parpadeantes |
 | 31 dic – 1 ene · Año Nuevo | fuegos artificiales detrás de la ciudad |
 
 | | |
 | --- | --- |
 | <img alt="La escena del tren con nieve cayendo y nieve en los techos" src="../example-winter.svg"><br><sub>Invierno (20 ene)</sub> | <img alt="La escena del tren con pétalos rosas a la deriva" src="../example-spring.svg"><br><sub>Primavera (10 abr)</sub> |
-| <img alt="La escena del tren con papel picado de cempasúchil a lo largo del cable" src="../example-muertos.svg"><br><sub>Día de Muertos (1 nov)</sub> | <img alt="La escena del tren con luces parpadeantes en el cable" src="../example-christmas.svg"><br><sub>Navidad (20 dic)</sub> |
+| <img alt="La escena del tren con papel picado de cempasúchil a lo largo del cable" src="../example-muertos.svg"><br><sub>Día de Muertos (1 nov)</sub> | <img alt="El Expreso Polar en la Plaza del Polo Norte con nieve cayendo y luces navideñas parpadeantes" src="../example-christmas.svg"><br><sub>Navidad (20 dic)</sub> |
 
 Una fiesta gana a la estación, y cuando dos fiestas se solapan gana la más corta (Año Nuevo sobre Navidad, Día de Muertos sobre Hacktoberfest). Las estaciones son las del hemisferio norte: con `hemisphere: south` se invierten (la primavera empieza en septiembre; las fiestas conservan sus fechas), y con `seasons: false` la escena queda sin adornos todo el año. Un día sin decoración dibuja exactamente el mismo SVG de antes. Con el skyline de Jalisco y [`weather`](reference.md#clima) activado, el clima real reemplaza la nieve, los pétalos y las hojas, y las fiestas se quedan.
 

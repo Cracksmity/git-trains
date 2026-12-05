@@ -6,8 +6,8 @@
 
 | Input | Por defecto | Qué hace |
 | --- | --- | --- |
-| `train` | `auto` | `auto` evoluciona con tus vagones. Puedes elegir un [modelo](#modelos), los trenes de `jalisco` o la ruta al JSON de [tu propio tren](customization.md#haz-tu-propio-tren-a-mano-o-con-ia). |
-| `skyline` | `city` | `city` (generada y única para ti), `new-york`, `osaka`, `jalisco`, `jalisco-sayula` o la ruta a [tu propio skyline](customization.md#skylines-de-ciudades) en JSON |
+| `train` | `auto` | `auto` evoluciona con tus vagones. Puedes elegir un [modelo](#modelos), los trenes de `jalisco`, `polar-express` o la ruta al JSON de [tu propio tren](customization.md#haz-tu-propio-tren-a-mano-o-con-ia). |
+| `skyline` | `city` | `city` (generada y única para ti), `new-york`, `osaka`, `jalisco`, `jalisco-sayula`, `north-pole` o la ruta a [tu propio skyline](customization.md#skylines-de-ciudades) en JSON |
 | `mode` | `single` | `single`: un tren con tu lenguaje principal · `multi`: 3 vías, un tren por lenguaje, en sentidos opuestos |
 | `calendar` | `false` | `true` también escribe el calendario de contribuciones animado (ver arriba) |
 | `year-in-review` | `false` | `true` también escribe `year-in-review.svg`: un póster de un año natural, dibujado como un viaje en tren (ver [Resumen del año](usage.md#resumen-del-año)) |
@@ -53,6 +53,15 @@ Con `train: auto` el modelo sube conforme ganas vagones: tranvía → metro nara
 Los seis modelos que evolucionan con tu actividad tienen cabinas en ambos extremos. Los trenes con pantógrafo circulan bajo la catenaria.
 
 ![Tres vías](../example-multi.svg)
+
+### Expreso Polar
+
+Usa `train: polar-express` y `skyline: north-pole` (también funcionan los alias `expreso-polar` y `polo-norte`). Una locomotora de vapor Berkshire 2-8-4 con su ténder de carbón arrastra coches Pullman azul acero y vino con coche mirador trasero; la racha cuelga en una placa bajo el letrero con tu nombre.
+
+- En `mode: single`, recorre la **Plaza del Polo Norte**: talleres victorianos de ladrillo rojo, torre del reloj a las 11:55, arquería iluminada, el gran árbol de Navidad y los elfos bajo la luna y la aurora boreal nocturna.
+- En `mode: multi`, se suman dos paradas del viaje: el **Glaciar** con su montaña espiral y el viaducto iluminado sobre el mar helado en la segunda vía, y un **Pueblo Nevado** en la tercera.
+
+![El Expreso Polar cruzando la Plaza del Polo Norte, el Glaciar y un Pueblo Nevado](../example-polar-express.svg)
 
 ### Jalisco
 

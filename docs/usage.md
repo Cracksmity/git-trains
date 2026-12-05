@@ -95,13 +95,13 @@ The scene follows the calendar, so your profile feels alive all year. On the day
 | Autumn (Sep – Nov) | orange leaves |
 | Oct 1 – 30 · Hacktoberfest | a small pumpkin by the signal |
 | Oct 31 – Nov 2 · Día de Muertos | marigold papel picado strung along the line |
-| Dec 15 – Jan 6 · Christmas | blinking lights on the wire |
+| Dec 15 – Jan 6 · Christmas | falling snow, snowy roofs and blinking lights |
 | Dec 31 – Jan 1 · New Year | fireworks behind the city |
 
 | | |
 | --- | --- |
 | <img alt="The train scene with falling snow and snow on the roofs" src="example-winter.svg"><br><sub>Winter (Jan 20)</sub> | <img alt="The train scene with pink petals drifting" src="example-spring.svg"><br><sub>Spring (Apr 10)</sub> |
-| <img alt="The train scene with marigold papel picado along the wire" src="example-muertos.svg"><br><sub>Día de Muertos (Nov 1)</sub> | <img alt="The train scene with blinking lights on the wire" src="example-christmas.svg"><br><sub>Christmas (Dec 20)</sub> |
+| <img alt="The train scene with marigold papel picado along the wire" src="example-muertos.svg"><br><sub>Día de Muertos (Nov 1)</sub> | <img alt="The Polar Express at North Pole Square with falling snow and blinking Christmas lights" src="example-christmas.svg"><br><sub>Christmas (Dec 20)</sub> |
 
 A holiday wins over the season, and when two holidays overlap the shorter one wins (New Year over Christmas, Día de Muertos over Hacktoberfest). The seasons are the northern ones: set `hemisphere: south` to flip them (spring starts in September; holidays keep their dates), or `seasons: false` to keep the scene plain all year. A day with no decoration draws exactly the same SVG as before. With the Jalisco skyline and [`weather`](reference.md#weather) on, the real weather replaces the seasonal snow, blossom and leaves, and holidays stay.
 

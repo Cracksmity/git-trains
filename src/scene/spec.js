@@ -2,6 +2,7 @@
 
 import { MODEL_ORDER, getModel } from '../trains/models.js';
 import { JALISCO_TRAINS } from '../trains/jalisco.js';
+import { POLAR_EXPRESS } from '../trains/polar-express.js';
 import { DEFAULT_COLOR } from '../activity/languages.js';
 import { trainWidth } from '../trains/geometry.js';
 import { SCENE_W } from './layout.js';
@@ -39,6 +40,7 @@ const TEXT = {
     weather: 'Weather',
     modifiers: { wind: 'wind', haze: 'haze' },
     withModifiers: (words) => ` with ${words.join(' and ')}`,
+    northPole: ['North Pole', 'Glacier Gulch', 'Snowy Town'],
   },
   es: {
     label: 'RACHA',
@@ -53,6 +55,7 @@ const TEXT = {
     weather: 'Clima',
     modifiers: { wind: 'viento', haze: 'calima' },
     withModifiers: (words) => ` con ${words.join(' y ')}`,
+    northPole: ['Polo Norte', 'Glaciar', 'Pueblo Nevado'],
   },
 };
 
@@ -82,7 +85,8 @@ export function buildSpec(stats, opts = {}) {
 
   const custom = typeof train === 'object' && train !== null ? train : null;
   const jalisco = train === 'jalisco';
-  const baseId = custom || jalisco || train === 'auto' ? MODEL_ORDER[stats.cars - 1] : getModel(train).id;
+  const polar = train === 'polar-express' || train === 'expreso-polar';
+  const baseId = custom || jalisco || polar || train === 'auto' ? MODEL_ORDER[stats.cars - 1] : getModel(train).id;
   const baseIdx = MODEL_ORDER.indexOf(baseId);
 
   const langs = stats.languages.length
@@ -117,6 +121,17 @@ export function buildSpec(stats, opts = {}) {
       track.caption = place + track.caption;
     });
     tracks[0].plaque = `${label} ${stats.streak} ${text.days(stats.streak)}`;
+  } else if (polar) {
+    tracks.forEach((track) => {
+      track.model = POLAR_EXPRESS;
+    });
+    tracks[0].plaque = `${label} ${stats.streak} ${text.days(stats.streak)}`;
+  }
+  if (skyline?.preset === 'north-pole') {
+    tracks.forEach((track, i) => {
+      const stop = text.northPole[i];
+      if (stop) track.caption = `${stop} / ${track.caption}`;
+    });
   }
 
   if (unlock) {
